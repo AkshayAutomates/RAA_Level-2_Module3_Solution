@@ -1,0 +1,46 @@
+﻿<Window x:Class="RAA_Level_2_Module3_Solution.MyForm"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:RAA_Level_2_Module3_Solution"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="600"
+             Title="Revit Add-in Academy">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="10"/>
+        </Grid.RowDefinitions>
+        <Label Grid.Row="0" FontSize="36" FontWeight="Bold" VerticalAlignment="Bottom">Sheet Maker</Label>
+        <Label Grid.Row="1" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center">Enter Sheet Infromation Below:</Label>
+        <DataGrid x:Name="grdData" Grid.Row="2" Margin="5"
+                  GridLinesVisibility="All"
+                  AlternatingRowBackground="AliceBlue"
+                  CanUserAddRows="True"
+                  CanUserReorderColumns="True"
+                  SelectionMode="Extended"
+                  AutoGenerateColumns="false"
+                  EnableColumnVirtualization="false"
+                  EnableRowVirtualization="false">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Sheet #" Width="70" IsReadOnly="False" Binding="{Binding sheetNumber}"/>
+                <DataGridTextColumn Header="Sheet Name" Width="*" IsReadOnly="False" Binding="{Binding sheetName}"/>
+                <DataGridCheckBoxColumn Header="Is Placeholder" Width="100" IsReadOnly="False" Binding="{Binding isPlaceholder, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridComboBoxColumn x:Name="cbx_titleblocks" Header="TitleBlock" Width="120" IsReadOnly="False" SelectedItemBinding="{Binding titleBlocks}"/>
+                <DataGridComboBoxColumn x:Name="cbx_planViews" Header="Plan Views" Width="100" IsReadOnly="False" SelectedItemBinding="{Binding planViews}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Grid.Row="3" Margin="5,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+            <Button x:Name="btn_Add" Content="+" Width="30" Margin ="0,0,10,0" Click="btnAdd_Click"/>
+            <Button x:Name="btn_Remove" Content="-" Width="30" Click="btnRemove_Click"/>
+        </StackPanel>
+        <StackPanel Grid.Row="3" Margin="0,0,5,0" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btn_OK" Content="OK" Width="50" Margin ="0,0,10,0" Click="btn_OK_Click" />
+            <Button x:Name="btn_Cancel" Content="Cancel" Width="70" Click="btn_Cancel_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
