@@ -5,7 +5,6 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:RAA_Level_2_Module3_Solution"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="600"
              Title="Revit Add-in Academy">
     <Grid Margin="10">
         <Grid.RowDefinitions>
