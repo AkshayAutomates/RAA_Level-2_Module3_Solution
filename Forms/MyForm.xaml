@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:RAA_Level_2_Module3_Solution"
              mc:Ignorable="d" 
+            d:DesignHeight="450" d:DesignWidth="600"
              Title="Revit Add-in Academy">
     <Grid Margin="10">
         <Grid.RowDefinitions>
@@ -34,8 +35,28 @@
             </DataGrid.Columns>
         </DataGrid>
         <StackPanel Grid.Row="3" Margin="5,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
-            <Button x:Name="btn_Add" Content="+" Width="30" Margin ="0,0,10,0" Click="btnAdd_Click"/>
-            <Button x:Name="btn_Remove" Content="-" Width="30" Click="btnRemove_Click"/>
+            <Button x:Name="btn_Import"
+                    Content="Import"
+                    Width="65"
+                    Margin="0,0,10,0"
+                    Click="btnImport_Click"/>
+
+            <Button x:Name="btn_Export"
+                    Content="Export"
+                    Width="65"
+                    Margin="0,0,10,0"
+                    Click="btnExport_Click"/>
+
+            <Button x:Name="btn_Add"
+                    Content="+"
+                    Width="30"
+                    Margin="0,0,10,0"
+                    Click="btnAdd_Click"/>
+
+            <Button x:Name="btn_Remove"
+                    Content="-"
+                    Width="30"
+                    Click="btnRemove_Click"/>
         </StackPanel>
         <StackPanel Grid.Row="3" Margin="0,0,5,0" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button x:Name="btn_OK" Content="OK" Width="50" Margin ="0,0,10,0" Click="btn_OK_Click" />
